@@ -13,8 +13,6 @@ import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
-import io.flutter.plugin.common.PluginRegistry;
-
 /**
  * ImageCropperPlugin
  */
@@ -27,20 +25,6 @@ public class ImageCropperPlugin implements MethodCallHandler, FlutterPlugin, Act
     private ImageCropperDelegate delegate;
 
     private ActivityPluginBinding activityPluginBinding;
-
-
-    /**
-     * Plugin registration.
-     */
-    public static void registerWith(PluginRegistry.Registrar registrar) {
-
-        ImageCropperPlugin plugin = new ImageCropperPlugin();
-
-        plugin.setupEngine(registrar.messenger());
-        ImageCropperDelegate delegate = plugin.setupActivity(registrar.activity());
-        registrar.addActivityResultListener(delegate);
-
-    }
 
     private void setupEngine(BinaryMessenger messenger) {
         MethodChannel channel = new MethodChannel(messenger, CHANNEL);
